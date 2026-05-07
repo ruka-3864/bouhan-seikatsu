@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="防犯設備士監修ブランド「防犯生活」。ご自宅の防犯を、もっとシンプルに。窓アラーム・ドア振動アラーム・多機能発見器・お守りスプレーで安心の暮らしを守ります。">
+  <meta property="og:title" content="防犯生活 | 防犯設備士監修の安心ブランド">
+  <meta property="og:description" content="あなたの大切な暮らしを、静かに守る。防犯設備士監修のプロダクトライン。">
+  <meta property="og:type" content="website">
+  <title>防犯生活 | 防犯設備士監修の安心ブランド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-deep: #0d3b6e;
+      --blue-mid: #1a5fa8;
+      --blue-light: #3b82c4;
+      --blue-pale: #e8f0fb;
+      --pink-deep: #b5395c;
+      --pink-mid: #d4547a;
+      --pink-light: #f472a0;
+      --pink-pale: #fde8ef;
+      --white: #ffffff;
+      --gray-light: #f5f5f7;
+      --gray-mid: #6e6e73;
+      --gray-dark: #1d1d1f;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --radius: 18px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.14);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 52px;
+    }
+    .nav-logo {
+      text-decoration: none;
+      display: flex; align-items: center;
+    }
+    .nav-logo svg { height: 32px; width: auto; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; color: var(--gray-dark); text-decoration: none;
+      font-weight: 400; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--blue-mid); }
+    .nav-cta {
+      font-size: 13px; font-weight: 500;
+      background: var(--blue-mid); color: #fff;
+      padding: 8px 18px; border-radius: 20px;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--blue-deep); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #0d3b6e 0%, #1a5fa8 55%, #3b82c4 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(255,255,255,0.07) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; font-size: 12px; font-weight: 500;
+      padding: 6px 14px; border-radius: 20px; margin-bottom: 28px;
+      letter-spacing: 0.06em;
+    }
+    .hero-badge::before { content: '✦'; font-size: 10px; opacity: 0.8; }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 700; color: #fff;
+      line-height: 1.15; letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: normal; color: #a8d4ff; }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px);
+      color: rgba(255,255,255,0.78);
+      font-weight: 300; line-height: 1.7;
+      max-width: 500px; margin: 0 auto 48px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: #fff; color: var(--blue-deep);
+      font-size: 16px; font-weight: 600;
+      padding: 16px 36px; border-radius: 40px;
+      text-decoration: none; transition: all 0.25s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+    .btn-outline {
+      background: transparent; color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      font-size: 16px; font-weight: 500;
+      padding: 16px 36px; border-radius: 40px;
+      text-decoration: none; transition: all 0.25s;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: rgba(255,255,255,0.5); font-size: 11px; letter-spacing: 0.1em;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint::after {
+      content: ''; display: block; width: 1px; height: 36px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ─── SECTION WRAPPER ─── */
+    section { padding: 96px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+      color: var(--blue-mid); text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700; color: var(--gray-dark);
+      line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 17px; color: var(--text-secondary);
+      line-height: 1.75; max-width: 520px;
+    }
+
+    /* ─── TRUST STRIP ─── */
+    .trust-strip {
+      background: var(--blue-deep);
+      padding: 0;
+    }
+    .trust-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: stretch;
+    }
+    .trust-item {
+      flex: 1; padding: 32px 24px;
+      text-align: center; border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-num { font-size: 32px; font-weight: 700; color: #fff; }
+    .trust-num small { font-size: 14px; font-weight: 400; }
+    .trust-desc { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+    /* ─── ABOUT / BRAND ─── */
+    .about-section { background: var(--gray-light); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+      align-items: center;
+    }
+    .about-badge-wrap { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--white); border: 1.5px solid var(--blue-pale);
+      color: var(--blue-deep); font-size: 12px; font-weight: 600;
+      padding: 7px 14px; border-radius: 20px; white-space: nowrap;
+    }
+    .badge-icon { font-size: 14px; }
+    .about-visual {
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+      border-radius: 28px; aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 96px; box-shadow: var(--shadow-lg);
+    }
+    .about-text p { font-size: 16px; color: var(--text-secondary); line-height: 1.85; margin-bottom: 16px; }
+
+    /* ─── PRODUCTS ─── */
+    .products-section { background: var(--white); }
+    .products-header { margin-bottom: 64px; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--white);
+      border: 1px solid #e5e5ea;
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .product-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+    .product-card.featured {
+      grid-column: span 3;
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .product-img {
+      background: var(--blue-pale);
+      aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 80px;
+    }
+    .product-card.featured .product-img {
+      aspect-ratio: auto; min-height: 280px; font-size: 120px;
+    }
+    .product-body { padding: 28px; }
+    .product-tag {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+      color: var(--blue-mid); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .product-name { font-size: 22px; font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+    .product-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 20px; }
+    .product-features { list-style: none; margin-bottom: 24px; }
+    .product-features li {
+      font-size: 13px; color: var(--text-secondary);
+      padding: 6px 0; border-bottom: 1px solid #f0f0f5;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .product-features li::before { content: '✓'; color: var(--blue-mid); font-weight: 700; }
+    .product-price-row {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .product-price { font-size: 28px; font-weight: 700; color: var(--gray-dark); }
+    .product-price small { font-size: 13px; font-weight: 400; color: var(--text-secondary); }
+    .btn-buy {
+      background: var(--blue-deep); color: #fff;
+      font-size: 14px; font-weight: 600;
+      padding: 12px 24px; border-radius: 24px;
+      text-decoration: none; transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-buy:hover { background: var(--blue-mid); transform: translateY(-1px); }
+    .btn-buy.rakuten {
+      background: #bf0000;
+    }
+    .btn-buy.rakuten:hover { background: #990000; }
+
+    /* ─── OMAMORI SPRAY (PINK) ─── */
+    .omamori-section {
+      background: linear-gradient(160deg, #fff0f5 0%, #fde8ef 60%, #fff 100%);
+      position: relative; overflow: hidden;
+    }
+    .omamori-section::before {
+      content: '';
+      position: absolute; top: -40%; right: -10%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(212,84,122,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .omamori-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center; position: relative;
+    }
+    .omamori-visual {
+      background: linear-gradient(135deg, #d4547a, #f472a0);
+      border-radius: 28px; aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 100px; box-shadow: 0 16px 48px rgba(212,84,122,0.35);
+    }
+    .omamori-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--pink-mid); text-transform: uppercase; margin-bottom: 12px; }
+    .omamori-title { font-size: clamp(28px, 4vw, 44px); font-weight: 700; color: var(--gray-dark); line-height: 1.2; margin-bottom: 16px; }
+    .omamori-sub { font-size: 17px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 32px; }
+    .omamori-features { list-style: none; margin-bottom: 32px; }
+    .omamori-features li {
+      font-size: 14px; color: var(--text-secondary);
+      padding: 8px 0; border-bottom: 1px solid rgba(212,84,122,0.12);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .omamori-features li::before { content: '♡'; color: var(--pink-mid); }
+    .omamori-price-row {
+      display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+    }
+    .omamori-price { font-size: 32px; font-weight: 700; color: var(--gray-dark); }
+    .omamori-price small { font-size: 14px; font-weight: 400; color: var(--text-secondary); }
+    .btn-pink {
+      background: linear-gradient(135deg, #d4547a, #f472a0);
+      color: #fff; font-size: 15px; font-weight: 600;
+      padding: 14px 32px; border-radius: 30px;
+      text-decoration: none; transition: all 0.25s;
+      box-shadow: 0 4px 16px rgba(212,84,122,0.3);
+    }
+    .btn-pink:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(212,84,122,0.45); }
+
+    /* ─── VOICE / REVIEWS ─── */
+    .reviews-section { background: var(--gray-light); }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+      margin-top: 48px;
+    }
+    .review-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 28px; box-shadow: var(--shadow);
+    }
+    .review-stars { color: #f5a623; font-size: 15px; margin-bottom: 12px; }
+    .review-text { font-size: 14px; line-height: 1.8; color: var(--text-secondary); margin-bottom: 16px; }
+    .review-author { font-size: 13px; font-weight: 600; color: var(--gray-dark); }
+    .review-author span { font-weight: 400; color: var(--text-secondary); }
+
+    /* ─── FAQ ─── */
+    .faq-section { background: var(--white); }
+    .faq-list { margin-top: 48px; max-width: 720px; }
+    .faq-item { border-bottom: 1px solid #e5e5ea; }
+    .faq-q {
+      width: 100%; text-align: left; background: none; border: none;
+      cursor: pointer; padding: 22px 0;
+      font-size: 16px; font-weight: 600; color: var(--gray-dark);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .faq-q::after {
+      content: '+'; font-size: 22px; color: var(--blue-mid);
+      transition: transform 0.2s; flex-shrink: 0;
+    }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a {
+      font-size: 14px; color: var(--text-secondary);
+      line-height: 1.85; padding-bottom: 20px;
+      display: none;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ─── CTA BANNER ─── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+      padding: 96px 24px; text-align: center;
+    }
+    .cta-section .section-label { color: rgba(255,255,255,0.6); }
+    .cta-section h2 { color: #fff; font-size: clamp(28px, 4vw, 44px); font-weight: 700; margin-bottom: 16px; }
+    .cta-section p { color: rgba(255,255,255,0.75); font-size: 17px; margin-bottom: 40px; }
+    .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--gray-dark); color: rgba(255,255,255,0.6);
+      padding: 48px 24px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+    .footer-logo { font-size: 18px; font-weight: 700; color: #fff; }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; }
+    .footer-links a:hover { color: #fff; }
+    .footer-copy { font-size: 11px; }
+
+    /* ─── ハンバーガーメニュー ─── */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--gray-dark); border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; position: fixed; top: 52px; left: 0; right: 0;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding: 16px 24px 24px; z-index: 99;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block; padding: 14px 0;
+      font-size: 16px; font-weight: 500; color: var(--gray-dark);
+      text-decoration: none; border-bottom: 1px solid #f0f0f5;
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu .m-cta {
+      margin-top: 16px; background: var(--blue-mid); color: #fff;
+      text-align: center; padding: 14px; border-radius: 12px; border-bottom: none;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      /* ナビ */
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      /* ヒーロー */
+      .hero { padding: 100px 20px 72px; min-height: 90svh; }
+      .hero h1 { font-size: clamp(30px, 8vw, 48px); }
+      .hero-sub { font-size: 15px; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-outline { width: 100%; max-width: 320px; text-align: center; }
+
+      /* ヒーロー SVG ロゴ縮小 */
+      .hero > div:first-child svg { width: 88px !important; }
+
+      /* トラストストリップ */
+      .trust-inner { flex-direction: column; }
+      .trust-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      .trust-num { font-size: 26px; }
+
+      /* About */
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .about-visual { aspect-ratio: 16/9; font-size: 64px; border-radius: 18px; }
+
+      /* Products */
+      .products-grid { grid-template-columns: 1fr; }
+      .product-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+      .product-card.featured .product-img { min-height: 180px; font-size: 72px; }
+      .product-price { font-size: 22px; }
+      .product-price-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .product-price-row > div { display: flex; gap: 10px; flex-wrap: wrap; }
+      .btn-buy { font-size: 13px; padding: 10px 18px; }
+
+      /* Omamori */
+      .omamori-grid { grid-template-columns: 1fr; gap: 36px; }
+      .omamori-visual { aspect-ratio: 16/9; font-size: 72px; border-radius: 18px; }
+      .omamori-price-row { flex-direction: column; align-items: flex-start; }
+      .btn-pink { text-align: center; }
+
+      /* Reviews */
+      .reviews-grid { grid-template-columns: 1fr; }
+
+      /* FAQ */
+      .faq-q { font-size: 14px; }
+
+      /* Sections */
+      section { padding: 56px 20px; }
+      .section-title { font-size: clamp(24px, 6vw, 36px); }
+
+      /* Footer */
+      .footer-links { gap: 16px; }
+      .footer-links a { font-size: 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 28px; }
+      .trust-inner { grid-template-columns: 1fr 1fr; display: grid; }
+      .trust-item { border-bottom: none; border-right: 1px solid rgba(255,255,255,0.1); }
+      .trust-item:nth-child(even) { border-right: none; }
+      .trust-item:nth-child(1), .trust-item:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,0.1); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <!-- 横型ロゴ SVG -->
+      <svg viewBox="0 0 260 60" xmlns="http://www.w3.org/2000/svg" aria-label="防犯生活">
+        <defs>
+          <clipPath id="nav-clip">
+            <circle cx="30" cy="36" r="20"/>
+          </clipPath>
+        </defs>
+        <!-- Circle body -->
+        <circle cx="30" cy="36" r="20" fill="#2779c4"/>
+        <!-- Orange top triangle + X dividers -->
+        <g clip-path="url(#nav-clip)">
+          <polygon points="30,36 14,20 46,20" fill="#f5a623"/>
+          <line x1="14" y1="20" x2="46" y2="52" stroke="#0d0d0d" stroke-width="2.2"/>
+          <line x1="46" y1="20" x2="14" y2="52" stroke="#0d0d0d" stroke-width="2.2"/>
+        </g>
+        <!-- Center dot -->
+        <circle cx="30" cy="36" r="3" fill="#0d0d0d"/>
+        <!-- House strokes (upper-left arms) -->
+        <!-- Left wall + roof-left diagonal -->
+        <path d="M30,14 L18,22 L18,40" stroke="#2779c4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- Horizontal left arm -->
+        <path d="M10,30 L18,30" stroke="#2779c4" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <!-- Brand name text -->
+        <text x="60" y="46" font-family="'Noto Sans JP',sans-serif" font-size="34" font-weight="700" fill="#2779c4" letter-spacing="2">防犯生活</text>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#products">商品一覧</a></li>
+      <li><a href="#omamori">お守りスプレー</a></li>
+      <li><a href="#reviews">お客様の声</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+    </ul>
+    <a class="nav-cta" href="#products">今すぐ購入</a>
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- モバイルメニュー -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#products" onclick="closeMobileMenu()">商品一覧</a>
+  <a href="#omamori" onclick="closeMobileMenu()">お守りスプレー</a>
+  <a href="#reviews" onclick="closeMobileMenu()">お客様の声</a>
+  <a href="#faq" onclick="closeMobileMenu()">よくある質問</a>
+  <a href="#products" class="m-cta" onclick="closeMobileMenu()">今すぐ購入</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <!-- Hero ロゴ（縦型） -->
+  <div style="margin-bottom:32px;">
+    <svg viewBox="0 0 160 180" xmlns="http://www.w3.org/2000/svg" style="width:120px;height:auto;" aria-label="防犯生活ロゴ">
+      <defs>
+        <clipPath id="hero-clip">
+          <circle cx="88" cy="88" r="58"/>
+        </clipPath>
+      </defs>
+      <!-- Circle -->
+      <circle cx="88" cy="88" r="58" fill="rgba(255,255,255,0.25)"/>
+      <circle cx="88" cy="88" r="58" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+      <!-- Orange top triangle + X dividers -->
+      <g clip-path="url(#hero-clip)">
+        <polygon points="88,88 46,46 130,46" fill="#f5c842"/>
+        <line x1="46" y1="46" x2="130" y2="130" stroke="rgba(0,0,0,0.35)" stroke-width="3.5"/>
+        <line x1="130" y1="46" x2="46" y2="130" stroke="rgba(0,0,0,0.35)" stroke-width="3.5"/>
+      </g>
+      <!-- Center dot -->
+      <circle cx="88" cy="88" r="7" fill="rgba(255,255,255,0.9)"/>
+      <!-- House strokes (upper-left) -->
+      <path d="M88,26 L55,46 L55,90" stroke="rgba(255,255,255,0.95)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M33,62 L55,62" stroke="rgba(255,255,255,0.95)" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <!-- Brand text below icon -->
+      <text x="80" y="162" font-family="'Noto Sans JP',sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle" letter-spacing="4">防犯生活</text>
+    </svg>
+  </div>
+  <div class="hero-badge">防犯設備士 監修ブランド</div>
+  <h1>あなたの暮らしを、<br><em>静かに守る。</em></h1>
+  <p class="hero-sub">設置はカンタン。効果はプロ仕様。<br>毎日の安心を、シンプルに届けます。</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#products">商品を見る</a>
+    <a class="btn-outline" href="#about">ブランドについて</a>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ─── TRUST STRIP ─── -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-num">125<small>dB</small></div>
+      <div class="trust-desc">強力アラーム音量</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">4<small>商品</small></div>
+      <div class="trust-desc">プロダクトライン</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">防犯設備士<small>監修</small></div>
+      <div class="trust-desc">国家資格者が設計</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">工事<small>不要</small></div>
+      <div class="trust-desc">置くだけ・貼るだけ</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── ABOUT ─── -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label">About Brand</div>
+        <h2 class="section-title">防犯を、もっと<br>身近なものに。</h2>
+        <div class="about-badge-wrap">
+          <span class="badge"><span class="badge-icon">🛡</span>防犯設備士監修</span>
+          <span class="badge"><span class="badge-icon">🔧</span>工事不要</span>
+          <span class="badge"><span class="badge-icon">✅</span>国内品質基準</span>
+        </div>
+        <p>「防犯対策は難しい、費用がかかる」――そんな思い込みを変えたくて、防犯生活は生まれました。</p>
+        <p>国家資格「防犯設備士」の知識をベースに、ご高齢の方にも使いやすい、シンプルで効果的なプロダクトを開発。工事不要で、今日からすぐに設置できます。</p>
+        <p>ご自宅の安心は、手軽に、確かに。それが私たちの約束です。</p>
+      </div>
+      <div class="about-visual">🏠</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRODUCTS ─── -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="products-header">
+      <div class="section-label">Products</div>
+      <h2 class="section-title">プロダクトライン</h2>
+      <p class="section-sub">防犯設備士が選び抜いた、ご自宅の守りを強化する4つのアイテム。</p>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- 窓アラーム（featured） -->
+      <div class="product-card featured">
+        <div class="product-img">🚨</div>
+        <div class="product-body">
+          <div class="product-tag">Window Guard</div>
+          <h3 class="product-name">窓アラーム 125dB<br><span style="font-size:14px;font-weight:400;color:var(--text-secondary)">2個セット</span></h3>
+          <p class="product-desc">国内最高水準125dBの大音量で侵入者を撃退。マグネット式で工事不要、窓枠に貼るだけで即日設置が完了します。ご高齢の方でも安心の操作性。</p>
+          <ul class="product-features">
+            <li>125dBの強力アラーム（約100m先まで聞こえる音量）</li>
+            <li>マグネット感知・振動感知の二重センサー</li>
+            <li>両面テープで取り付け、工事不要</li>
+            <li>電池寿命約12ヶ月（単4×2本）</li>
+          </ul>
+          <div class="product-price-row">
+            <div class="product-price">¥2,480<small>（税込）/ 2個セット</small></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn-buy" href="https://www.amazon.co.jp/" target="_blank">🛒 Amazonで購入</a>
+              <a class="btn-buy rakuten" href="https://www.rakuten.co.jp/" target="_blank">🛒 楽天で購入</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ドア振動アラーム -->
+      <div class="product-card">
+        <div class="product-img">🚪</div>
+        <div class="product-body">
+          <div class="product-tag">Door Guard</div>
+          <h3 class="product-name">ドア振動アラーム</h3>
+          <p class="product-desc">ドアへの衝撃・振動を即検知。不審な動きを察知して大音量アラームを発します。玄関・勝手口・ベランダ扉に。</p>
+          <ul class="product-features">
+            <li>振動感度3段階調整</li>
+            <li>ドアノブ・ドア本体どちらにも設置可</li>
+            <li>コンパクト設計でインテリアを邪魔しない</li>
+          </ul>
+          <div class="product-price-row">
+            <div class="product-price">¥1,980<small>（税込）</small></div>
+            <a class="btn-buy" href="https://www.amazon.co.jp/" target="_blank">🛒 購入</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5WAY多機能発見器 -->
+      <div class="product-card">
+        <div class="product-img">🔍</div>
+        <div class="product-body">
+          <div class="product-tag">5WAY Detector</div>
+          <h3 class="product-name">5WAY 多機能発見器</h3>
+          <p class="product-desc">隠しカメラ・GPS発信機・盗聴器・電波・磁気の5種類を1台で検知。引越し先・ホテルでの確認にも。</p>
+          <ul class="product-features">
+            <li>5種類の脅威を網羅的に検知</li>
+            <li>LEDインジケーターで初心者にも直感的</li>
+            <li>USB充電式・繰り返し使用可能</li>
+          </ul>
+          <div class="product-price-row">
+            <div class="product-price">¥3,680<small>（税込）</small></div>
+            <a class="btn-buy" href="https://www.amazon.co.jp/" target="_blank">🛒 購入</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- プレースホルダー（3カラムを埋める） -->
+      <div class="product-card" style="background:var(--blue-pale);border:none;display:flex;align-items:center;justify-content:center;padding:40px;text-align:center;">
+        <div>
+          <div style="font-size:40px;margin-bottom:16px;">🛡</div>
+          <p style="font-size:14px;color:var(--blue-mid);font-weight:600;">セット購入で<br>さらにお得</p>
+          <p style="font-size:13px;color:var(--text-secondary);margin-top:8px;">窓アラーム＋ドアアラーム<br>まとめ買い割引あり</p>
+          <a class="btn-buy" href="https://www.amazon.co.jp/" target="_blank" style="display:inline-block;margin-top:16px;">セットを見る</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── OMAMORI SPRAY (PINK) ─── -->
+<section class="omamori-section" id="omamori">
+  <div class="container">
+    <div class="omamori-grid">
+      <div class="omamori-visual">🌸</div>
+      <div>
+        <div class="omamori-label">For Women's Safety</div>
+        <h2 class="omamori-title">お守りスプレー<br><span style="font-size:18px;font-weight:400;color:var(--text-secondary)">あなたを守る、お守りに。</span></h2>
+        <p class="omamori-sub">ハンドバッグにすっと入るコンパクトサイズ。いざというときに咄嗟に使えるよう、使い方はシンプルに。女性の「もしも」に、いつでも寄り添います。</p>
+        <ul class="omamori-features">
+          <li>催涙成分不使用・植物由来成分配合で安心</li>
+          <li>約3〜4m噴射・強烈な刺激臭で撃退</li>
+          <li>コンパクトボトル（W3.5×H12cm）でバッグに常備</li>
+          <li>噴射ロック機能付きで誤作動防止</li>
+          <li>有効期限3年・定期交換でいつも安心</li>
+        </ul>
+        <div class="omamori-price-row">
+          <div class="omamori-price">¥1,580<small>（税込）</small></div>
+          <a class="btn-pink" href="https://www.amazon.co.jp/" target="_blank">🛒 Amazonで購入</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REVIEWS ─── -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <div class="section-label">Customer Reviews</div>
+    <h2 class="section-title">お客様の声</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">窓アラームを設置してから、毎晩ぐっすり眠れるようになりました。大きな音が出るので、息子も安心してくれています。</p>
+        <div class="review-author">A.T. さん <span>（73歳・女性）</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">5WAY発見器で引越し先を確認しました。ホテルや旅行先でも活躍。一台あると本当に安心感が違います。</p>
+        <div class="review-author">M.O. さん <span>（68歳・男性）</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">お守りスプレーを娘へのプレゼントに。小さくてかわいいのに、しっかり護身できると喜ばれました。</p>
+        <div class="review-author">K.S. さん <span>（58歳・女性）</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">よくあるご質問</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">取り付けに工事は必要ですか？</button>
+        <div class="faq-a">いいえ、一切不要です。窓アラーム・ドアアラームは両面テープや粘着シートで貼り付けるだけ。ドライバーも不要で、どなたでも数分で設置できます。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">電池はどのくらいもちますか？</button>
+        <div class="faq-a">窓アラームは約12ヶ月（単4形電池2本）、ドア振動アラームは約6〜12ヶ月が目安です。電池残量が少なくなると警告音でお知らせします。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">賃貸住宅でも使えますか？</button>
+        <div class="faq-a">はい。原状回復が可能な両面テープを使用しているため、退去時も安心してお使いいただけます。ただし、壁面の材質によっては接着力が異なる場合があります。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">お守りスプレーは法律上問題ありませんか？</button>
+        <div class="faq-a">はい。当製品は警察庁の護身用品に関するガイドラインに沿って設計されており、護身目的での携帯・使用は適法です。催涙スプレー（OC剤等）とは異なり、植物由来成分を使用しています。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">返品・交換はできますか？</button>
+        <div class="faq-a">商品到着後7日以内であれば、未使用・未開封品に限り返品を承ります。詳しくはAmazon・楽天各販売ページの返品ポリシーをご確認ください。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA BANNER ─── -->
+<section class="cta-section">
+  <div class="container">
+    <div class="section-label">Get Started</div>
+    <h2>今日から、安心を<br>手に入れましょう。</h2>
+    <p>防犯設備士が選んだアイテムで、あなたの暮らしを守ります。</p>
+    <div class="cta-actions">
+      <a class="btn-primary" href="#products">商品一覧を見る</a>
+      <a class="btn-outline" href="https://www.amazon.co.jp/" target="_blank">Amazonストアへ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg viewBox="0 0 260 60" xmlns="http://www.w3.org/2000/svg" style="height:28px;width:auto;" aria-label="防犯生活">
+        <defs>
+          <clipPath id="ft-clip">
+            <circle cx="30" cy="36" r="20"/>
+          </clipPath>
+        </defs>
+        <circle cx="30" cy="36" r="20" fill="rgba(255,255,255,0.2)"/>
+        <circle cx="30" cy="36" r="20" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.2"/>
+        <g clip-path="url(#ft-clip)">
+          <polygon points="30,36 14,20 46,20" fill="#f5c842"/>
+          <line x1="14" y1="20" x2="46" y2="52" stroke="rgba(0,0,0,0.3)" stroke-width="2"/>
+          <line x1="46" y1="20" x2="14" y2="52" stroke="rgba(0,0,0,0.3)" stroke-width="2"/>
+        </g>
+        <circle cx="30" cy="36" r="3" fill="rgba(255,255,255,0.8)"/>
+        <path d="M30,14 L18,22 L18,40" stroke="rgba(255,255,255,0.9)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M10,30 L18,30" stroke="rgba(255,255,255,0.9)" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <text x="60" y="46" font-family="'Noto Sans JP',sans-serif" font-size="34" font-weight="700" fill="white" letter-spacing="2">防犯生活</text>
+      </svg>
+    </div>
+    <div class="footer-links">
+      <a href="#">商品一覧</a>
+      <a href="#">ブランドについて</a>
+      <a href="#">お客様の声</a>
+      <a href="#">よくある質問</a>
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">特定商取引法に基づく表記</a>
+    </div>
+    <div class="footer-copy">&copy; 2026 防犯生活. All rights reserved. 防犯設備士監修ブランド</div>
+  </div>
+</footer>
+
+<script>
+  // ハンバーガーメニュー
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobileMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .review-card, .about-grid, .omamori-grid').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
